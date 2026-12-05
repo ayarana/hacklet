@@ -3,15 +3,20 @@ import redis from '../config/redis.js'
 import { unauthorizedResponse, internalServerErrorMSG, internalServerErrorResponse } from '../config/messages.js'
 
 const authenticate = async (req, res, next) => {
-	const authHeader = req.headers.authorization
+	let tokenStr = req.cookies?.token
 
-	if (!authHeader) {
-		return res.status(401).json({ error: unauthorizedResponse })
-	}
-	const [bearer, tokenStr] = authHeader.split(' ')
-	if(bearer !== 'Bearer' || !tokenStr) {
-		console.log('Bad authorization header from', req.ip)
-		return res.status(401).json({ error: unauthorizedResponse})
+	if (!tokenStr) {
+		const authHeader = req.headers.authorization
+
+		if (!authHeader) {
+			return res.status(401).json({ error: unauthorizedResponse })
+		}
+		const [bearer, headerToken] = authHeader.split(' ')
+		if(bearer !== 'Bearer' || !headerToken) {
+			console.log('Bad authorization header from', req.ip)
+			return res.status(401).json({ error: unauthorizedResponse})
+		}
+		tokenStr = headerToken
 	}
 
 	let decoded

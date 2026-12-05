@@ -122,7 +122,7 @@ router.patch('/:id', requireRole('admin'), async (req, res) => {
 
 })
 
-router.patch('/:id/fire', requireRole('admin'), async (req, res) => {
+router.patch('/:id/terminate', requireRole('admin'), async (req, res) => {
 	const { id } = req.params
 
 	if (!/^\d+$/.test(id)) {
@@ -153,7 +153,7 @@ router.patch('/:id/fire', requireRole('admin'), async (req, res) => {
 			console.log('Tokens revoked for user id:', owner.rows[0].id)
 		}
 
-		console.log('Employee fired, id:', id)
+		console.log('Employee terminated, id:', id)
 		res.json(result.rows[0])
 	} catch(err) {
 		res.status(500).json({ error: internalServerErrorResponse })

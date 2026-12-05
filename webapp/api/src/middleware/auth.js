@@ -1,4 +1,5 @@
 import jwt from 'jsonwebtoken'
+import pool from '../config/db.js'
 import redis from '../config/redis.js'
 import { unauthorizedResponse, internalServerErrorMSG, internalServerErrorResponse } from '../config/messages.js'
 
@@ -32,6 +33,19 @@ const authenticate = async (req, res, next) => {
 
 		if (!inRedis) {
 			console.log('Revoked token used from', req.ip)
+			return res.status(401).json({ error: unauthorizedResponse })
+		}
+
+		const active = await pool.query(
+			`SELECT 1
+			FROM users u
+			JOIN employees e ON e.id = u.employee_id
+			WHERE u.id = $1 AND e.is_active = true`,
+			[decoded.sub]
+		)
+
+		if (active.rows.length === 0) {
+			console.log('Token of inactive or missing user used from', req.ip)
 			return res.status(401).json({ error: unauthorizedResponse })
 		}
 

@@ -9,6 +9,7 @@ import { internalServerErrorMSG, internalServerErrorResponse, missingFieldsRespo
 
 const router = Router()
 const tokenTtl = 3600
+const cookieOptions = { httpOnly: true, sameSite: 'strict', secure: process.env.COOKIE_SECURE === 'true', path: '/' }
 const dummyHash = await bcrypt.hash('not-a-real-password', 12)
 
 router.post('/login', async (req, res) => {
@@ -47,7 +48,8 @@ router.post('/login', async (req, res) => {
 		await redis.sAdd(`user_tokens:${user.id}`, jti)
 		await redis.expire(`user_tokens:${user.id}`, tokenTtl)
 
-		res.json({ token })
+		res.cookie('token', token, { ...cookieOptions, maxAge: tokenTtl * 1000 })
+		res.json({ role: user.role, employeeId: user.employee_id })
 	} catch(err) {
 		res.status(500).json({ error: internalServerErrorResponse })
 		console.log(internalServerErrorMSG, err)
@@ -59,6 +61,7 @@ router.post('/logout', authenticate, async (req, res) => {
 		await redis.del(`token:${req.user.jti}`)
 		await redis.sRem(`user_tokens:${req.user.id}`, req.user.jti)
 		console.log('User logged out, id:', req.user.id)
+		res.clearCookie('token', cookieOptions)
 		res.json({ message: loggedOutResponse})
 	} catch(err) {
 		res.status(500).json({ error: internalServerErrorResponse })

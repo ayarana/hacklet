@@ -1,0 +1,23 @@
+.spacer {
+  flex: 1 1 auto;
+}
+
+mat-card-header {
+  align-items: center;
+}
+
+.list-card {
+  margin: 24px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+}
+
+.error {
+  color: var(--mat-sys-error);
+}

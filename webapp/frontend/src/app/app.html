@@ -1,0 +1,9 @@
+<mat-toolbar>
+  <span>hacklet</span>
+  <span class="spacer"></span>
+  @if (auth.isLoggedIn()) {
+    <span class="role">{{ auth.session()?.role }}</span>
+    <button mat-button type="button" (click)="logout()">Log out</button>
+  }
+</mat-toolbar>
+<router-outlet />

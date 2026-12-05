@@ -1,0 +1,12 @@
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 320px;
+  padding-top: 8px;
+}
+
+.error {
+  color: var(--mat-sys-error);
+  margin: 0;
+}

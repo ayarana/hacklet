@@ -3,10 +3,12 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
 import { AuthService } from '../auth.service';
 import { Employee, EmployeeService } from '../employee.service';
 import { EmployeeForm } from '../employee-form/employee-form';
+import { UserForm } from '../user-form/user-form';
 
 const publicColumns = ['name', 'job_title', 'department', 'corporate_email', 'corporate_phone'];
 const adminColumns = ['wage', 'cpf', 'personal_phone', 'address', 'is_active', 'actions'];
@@ -20,6 +22,7 @@ const adminColumns = ['wage', 'cpf', 'personal_phone', 'address', 'is_active', '
 export class Employees {
   private employeeService = inject(EmployeeService);
   private dialog = inject(MatDialog);
+  private snackBar = inject(MatSnackBar);
   protected auth = inject(AuthService);
 
   protected employees = signal<Employee[]>([]);
@@ -54,6 +57,17 @@ export class Employees {
       .subscribe((saved) => {
         if (saved) {
           this.load();
+        }
+      });
+  }
+
+  protected openUserForm(employee: Employee) {
+    this.dialog
+      .open(UserForm, { data: employee })
+      .afterClosed()
+      .subscribe((created) => {
+        if (created) {
+          this.snackBar.open(`User created for ${employee.name}`, 'Close', { duration: 4000 });
         }
       });
   }

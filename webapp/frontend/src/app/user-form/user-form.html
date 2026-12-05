@@ -1,0 +1,38 @@
+<h2 mat-dialog-title>Create user</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-dialog-content>
+    <p class="who">
+      {{ employee.name }}<br />
+      Login: {{ employee.corporate_email.toLowerCase() }}
+    </p>
+
+    <div class="fields">
+      <mat-form-field appearance="outline">
+        <mat-label>Password</mat-label>
+        <input matInput [type]="showPassword() ? 'text' : 'password'" formControlName="password" autocomplete="new-password" />
+        <button mat-button matSuffix type="button" (click)="showPassword.set(!showPassword())">
+          {{ showPassword() ? 'Hide' : 'Show' }}
+        </button>
+        <mat-hint>8 to 72 characters</mat-hint>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Role</mat-label>
+        <mat-select formControlName="role">
+          <mat-option value="employee">Employee (read only)</mat-option>
+          <mat-option value="admin">Admin (full access)</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    @if (errorMsg()) {
+      <p class="error">{{ errorMsg() }}</p>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>Cancel</button>
+    <button mat-flat-button type="submit" [disabled]="form.invalid || saving()">Create</button>
+  </mat-dialog-actions>
+</form>

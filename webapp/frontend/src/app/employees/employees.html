@@ -70,6 +70,7 @@
             <th mat-header-cell *matHeaderCellDef></th>
             <td mat-cell *matCellDef="let e">
               <button mat-button type="button" (click)="openForm(e)" [disabled]="!e.is_active">Edit</button>
+              <button mat-button type="button" (click)="openUserForm(e)" [disabled]="!e.is_active">Create user</button>
               <button mat-button type="button" (click)="terminate(e)" [disabled]="!e.is_active">Terminate</button>
             </td>
           </ng-container>

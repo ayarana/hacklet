@@ -25,6 +25,6 @@ Done (SIEM infra - second VM that will do the watching):
 - VM2 "siem" with static IP, ufw (deny by default) and 6 GB RAM
 - Elasticsearch and Kibana 8.19 installed, TLS and auth on
 - Filebeat on the app VM shipping the request log to Elasticsearch (own user, minimal role)
-- Request events showing up in Kibana Discover
+- Request events showing up in Kibana Discover, fields under api.* and the timestamp of the request
 
-Next: fix the field names in the log (clashes with ECS), then dashboards and alerts.
+Next: dashboards and alerts.

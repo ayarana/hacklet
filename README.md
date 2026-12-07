@@ -26,5 +26,11 @@ Done (SIEM infra - second VM that will do the watching):
 - Elasticsearch and Kibana 8.19 installed, TLS and auth on
 - Filebeat on the app VM shipping the request log to Elasticsearch (own user, minimal role)
 - Request events showing up in Kibana Discover, fields under api.* and the timestamp of the request
+- Filebeat system module too (auth and syslog of the app VM)
+- Kibana dashboard: requests by status over time, top IPs, failed requests, host log volume, status ratio, top users with authorization errors, IP heat map
+- Alert rule for brute force (more than 5 401/403 from the same IP in 1 minute), tested with a simulated attack from the other VM
+- Also tested: route probing (404s) and an employee token on admin routes (403s)
 
-Next: dashboards and alerts.
+Alert actions (webhook, Slack, e-mail) need a paid license, so the alerts are seen in the rule's Alerts tab.
+
+next: Docker, Terraform and CI/CD pipeline.
